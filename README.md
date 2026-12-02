@@ -6,7 +6,7 @@ Plataforma web que ordena os restaurantes de São Roque pelas categorias escolhi
 
 ## Demonstração online
 
-Link: (link da Vercel)
+Link: https://sabores-de-sao-roque.vercel.app
 
 A versão publicada na Vercel é estática: a Vercel não executa PHP nem MySQL. Por isso ela usa os dados de `js/dados-locais.js`, com a mesma lógica de busca e ordenação, e mostra um aviso de demonstração. O mapa incorporado continua funcionando; o clima não aparece, pois depende do PHP.
 
