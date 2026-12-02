@@ -1,0 +1,7 @@
+artigo_tcc_completo.docx
+.env
+.env.*
+.vercel/
+.claude/
+.DS_Store
+Thumbs.db
