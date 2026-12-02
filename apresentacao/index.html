@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apresentação do TCC: Sabores de São Roque</title>
+<style>
+/* Palco fixo de 1280×720, escalado para caber na tela (projetor) */
+:root{--vinho:#821F23;--vinho-escuro:#66171A;--tinta:#1F1F1F;--cinza:#6F6A66;--linha:#D9D4CF;--rosado:#F7EEEE}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2a2a2a;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:var(--tinta)}
+#palco{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:#fff;overflow:hidden}
+.slide{position:absolute;inset:0;padding:56px 64px;opacity:0;visibility:hidden;transition:opacity .35s ease}
+.slide.ativo{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+h1{font-size:60px;line-height:1.05;color:var(--vinho);font-weight:700;letter-spacing:-.5px}
+h2{font-size:40px;line-height:1.1;font-weight:700;color:var(--tinta);margin-bottom:34px;letter-spacing:-.3px}
+.sub{font-size:24px;color:var(--tinta);margin-top:18px}
+.peq{font-size:15px;color:var(--cinza)}
+.num{font-weight:700;color:var(--vinho);line-height:1}
+/* rodapé dos slides internos */
+.rodape{position:absolute;right:56px;bottom:26px;display:flex;align-items:center;gap:18px}
+.rodape img{height:30px;width:auto}
+.rodape .pag{font-size:13px;color:var(--cinza);min-width:18px;text-align:right}
+/* capa e encerramento: moldura de placa */
+.moldura{position:absolute;inset:22px;border:4px solid var(--vinho);border-radius:14px}
+.capa-logos{position:absolute;top:54px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center}
+.capa-logos .semana{height:112px}.capa-logos .fatec{height:66px}
+.capa-texto{position:absolute;left:72px;right:300px;top:228px}
+.capa-autores{position:absolute;left:72px;bottom:70px}
+.capa-autores b{display:block;font-size:20px}.capa-autores span{font-size:16px;color:var(--cinza)}
+.seta-capa{position:absolute;right:86px;bottom:70px;width:84px;height:84px}
+/* placas turísticas */
+.placa{position:absolute;display:flex;align-items:center;gap:14px;background:var(--vinho);color:#fff;font-weight:700;font-size:21px;padding:0 22px;height:62px;border-radius:8px;box-shadow:inset 0 0 0 5px var(--vinho),inset 0 0 0 7px #fff}
+.placa svg{width:26px;height:26px;flex:none}
+.poste{position:absolute;width:6px;background:var(--cinza);border-radius:3px}
+/* linhas pergunta/hipótese/objetivo */
+.linhas{display:grid;gap:0;margin-top:8px}
+.linha{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--linha)}
+.linha:last-child{border-bottom:0}
+.linha b{font-size:24px;color:var(--vinho)}.linha p{font-size:27px;line-height:1.35}
+/* autores */
+.autores{display:grid;gap:26px}
+.autores b{display:block;font-size:21px;color:var(--vinho)}.autores span{font-size:20px}
+/* estrada */
+.estrada{position:absolute;left:64px;right:64px;top:228px;height:30px;background:var(--tinta)}
+.estrada::after{content:"";position:absolute;left:0;right:0;top:14px;border-top:3px dashed #fff}
+.marco{position:absolute;top:172px;width:54px;height:46px;background:var(--vinho);color:#fff;font-weight:700;font-size:22px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 0 0 2px var(--vinho)}
+.etapa{position:absolute;top:282px;width:270px}
+.etapa b{display:block;font-size:22px}.etapa span{font-size:17px;color:var(--cinza)}
+.numeros{position:absolute;left:64px;right:64px;top:450px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.numeros div{display:flex;align-items:center;gap:18px}
+.numeros .num{font-size:78px}.numeros span{font-size:19px;line-height:1.3}
+/* fluxo */
+.fluxo{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;position:relative}
+.passo{border:2px solid var(--tinta);padding:16px 16px 18px;position:relative;min-height:104px}
+.passo b{display:block;font-size:22px}.passo span{font-size:16px;color:var(--cinza)}
+.passo.fim{background:var(--vinho-escuro);border-color:var(--vinho-escuro);color:#fff}.passo.fim span{color:#f2dcdc}
+.passo:not(:last-child)::after{content:"";position:absolute;right:-26px;top:50%;width:24px;border-top:2px solid var(--tinta)}
+.passo:not(:last-child)::before{content:"";position:absolute;right:-27px;top:calc(50% - 6px);border:6px solid transparent;border-left:9px solid var(--tinta);border-right:0}
+.tabelas{display:flex;align-items:center;margin-top:46px}
+.tabela{padding:16px 24px;font-weight:700;font-size:19px;background:var(--rosado)}
+.tabela.meio{background:var(--vinho);color:#fff}
+.liga{width:40px;border-top:2px solid var(--tinta)}
+.nota-nn{font-size:18px;color:var(--cinza);margin-top:14px}
+.stack{display:flex;gap:48px;margin-top:40px;font-size:20px}
+.stack b{color:var(--vinho)}
+/* demo com celular */
+.demo{display:grid;grid-template-columns:360px 1fr;gap:60px;align-items:start;height:100%}
+.celular{position:relative;width:300px;height:604px;margin:-18px auto 0;background:#151515;border-radius:46px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.25),inset 0 0 0 2px #333}
+.celular::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#151515;border-radius:14px;z-index:3}
+.tela{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}
+.tela iframe{position:absolute;top:0;left:0;width:390px;height:823px;border:0;transform:scale(.7);transform-origin:0 0}
+.demo-lado h2{margin-bottom:28px}
+.passos-demo{list-style:none;display:grid;gap:16px;margin-bottom:36px;counter-reset:p}
+.passos-demo li{font-size:23px;display:flex;gap:14px;align-items:center;counter-increment:p}
+.passos-demo li::before{content:counter(p);flex:none;width:36px;height:36px;border-radius:50%;background:var(--vinho);color:#fff;font-weight:700;font-size:18px;display:grid;place-items:center}
+.chip{display:inline-block;background:var(--vinho);color:#fff;border-radius:99px;padding:3px 14px;font-size:19px;font-weight:700}
+.resultado{display:flex;gap:40px}
+.resultado div{display:flex;align-items:baseline;gap:12px}
+.resultado .num{font-size:64px}.resultado span{font-size:19px;max-width:170px;line-height:1.25}
+.acoes-demo{margin-top:30px;display:flex;gap:12px}
+.acoes-demo button,.acoes-demo a{font:600 15px Arial;color:var(--vinho);background:#fff;border:2px solid var(--linha);border-radius:99px;padding:8px 16px;cursor:pointer;text-decoration:none}
+.acoes-demo button:hover,.acoes-demo a:hover{border-color:var(--vinho)}
+/* régua SUS */
+.regua{position:absolute;left:64px;right:64px;top:250px;height:16px;background:var(--linha);border-radius:8px}
+.regua .barra{position:absolute;left:0;top:0;bottom:0;width:78.5%;background:var(--vinho-escuro);border-radius:8px 0 0 8px}
+.regua .marca{position:absolute;top:-14px;height:44px;border-left:2px solid var(--cinza)}
+.regua .rot{position:absolute;top:40px;font-size:16px;color:var(--cinza);white-space:nowrap;transform:translateX(-50%)}
+.regua .ponto{position:absolute;left:78.5%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;background:var(--vinho-escuro);border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 2px var(--vinho-escuro)}
+.regua .nota{position:absolute;left:78.5%;top:-64px;transform:translateX(-50%);font-size:28px;font-weight:700;color:var(--vinho-escuro);white-space:nowrap}
+.dados-sus{position:absolute;left:64px;right:64px;top:400px;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:40px}
+.dados-sus b{display:block;font-size:26px;color:var(--vinho)}.dados-sus span{font-size:21px}
+.citacao{font-size:24px;font-style:italic;line-height:1.35}.citacao small{display:block;font-style:normal;font-size:16px;color:var(--cinza);margin-top:8px}
+/* limitações */
+.lim{display:grid;grid-template-columns:1fr 70px 1.05fr;align-items:center;gap:20px;margin-top:10px}
+.lim h3{font-size:24px;color:var(--cinza);margin-bottom:18px}
+.lim ul{list-style:none;display:grid;gap:18px}
+.lim li{font-size:24px;padding-left:24px;position:relative}
+.lim li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;border-radius:50%;background:currentColor}
+.placa-grande{background:var(--vinho);color:#fff;border-radius:12px;padding:30px 34px;box-shadow:inset 0 0 0 7px var(--vinho),inset 0 0 0 9px #fff}
+.placa-grande h3{color:#fff}
+/* notas (ensaio) */
+#notas{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(20,20,20,.94);color:#fff;font-size:17px;line-height:1.5;padding:16px 24px;display:none;z-index:10}
+#notas b{color:#f0c3c5}
+#controles{position:fixed;right:14px;bottom:12px;display:flex;gap:6px;z-index:11;opacity:0;transition:opacity .25s;pointer-events:none}
+body.mouse #controles,#controles:focus-within{opacity:1;pointer-events:auto}
+#controles button{font:600 14px Arial;background:#fff;color:var(--tinta);border:0;border-radius:6px;padding:7px 11px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #e8b13a;outline-offset:2px}
+#ajuda{position:fixed;left:14px;bottom:12px;color:#ccc;background:rgba(0,0,0,.6);padding:5px 10px;border-radius:6px;font-size:13px;z-index:11;opacity:0;transition:opacity .25s;pointer-events:none}
+body.mouse #ajuda{opacity:1}
+</style>
+</head>
+<body>
+<div id="palco" role="region" aria-roledescription="apresentação" aria-label="Apresentação do TCC">
+
+  <!-- 1. CAPA -->
+  <section class="slide" data-titulo="Abertura">
+    <div class="moldura"></div>
+    <div class="capa-logos">
+      <img class="semana" src="img/semana.png" alt="XIV Semana de Tecnologia, Fatec São Roque">
+      <img class="fatec" src="img/fatec-cps.png" alt="Fatec São Roque e Centro Paula Souza">
+    </div>
+    <div class="capa-texto">
+      <h1>Plataforma web de suporte ao turismo rural</h1>
+      <p class="sub">Recomendação de restaurantes em São Roque, SP</p>
+    </div>
+    <div class="capa-autores"><b>Giovanni Bertocco e Davi Gama</b><span>Fatec São Roque, Sistemas para Internet, 2026</span></div>
+    <svg class="seta-capa" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="#821F23" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </section>
+
+  <!-- 2. PROBLEMA -->
+  <section class="slide" data-titulo="O problema">
+    <h2>O turista não sabe para onde ir</h2>
+    <div class="poste" style="left:262px;top:388px;height:170px"></div>
+    <div class="placa" style="left:64px;top:170px;width:300px"><svg viewBox="0 0 24 24"><path d="M20 12H6M12 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Redes sociais</div>
+    <div class="placa" style="left:160px;top:252px;width:290px;justify-content:space-between">Sites soltos<svg viewBox="0 0 24 24"><path d="M12 20V6M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="placa" style="left:100px;top:334px;width:330px;justify-content:space-between">Guias impressos<svg viewBox="0 0 24 24"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="peq" style="position:absolute;left:64px;top:590px">Capital do Vinho de SP, a 60 km da capital</p>
+    <div style="position:absolute;left:640px;top:160px;width:560px">
+      <div class="num" style="font-size:170px">89%</div>
+      <p style="font-size:25px;line-height:1.4;margin-top:18px">dos 47 visitantes que responderam o formulário tiveram dificuldade para achar informação organizada sobre onde comer</p>
+    </div>
+  </section>
+
+  <!-- 3. PERGUNTA -->
+  <section class="slide" data-titulo="Pergunta, hipótese e objetivo">
+    <h2>O que queríamos responder</h2>
+    <div class="linhas">
+      <div class="linha"><b>Pergunta</b><p>Filtrar restaurantes por categoria ajuda a organizar e personalizar a experiência do turista?</p></div>
+      <div class="linha"><b>Hipótese</b><p>Filtros simples e visíveis reduzem a barreira de acesso à informação e aumentam a satisfação.</p></div>
+      <div class="linha"><b>Objetivo</b><p>Conceber, modelar e implementar essa plataforma.</p></div>
+    </div>
+  </section>
+
+  <!-- 4. TEORIA -->
+  <section class="slide" data-titulo="Fundamentação teórica">
+    <h2>Onde o nosso sistema se encaixa</h2>
+    <svg style="position:absolute;left:44px;top:150px" width="560" height="400" viewBox="0 0 560 400" aria-label="Diagrama: filtragem colaborativa, por conteúdo e híbrida">
+      <circle cx="190" cy="200" r="165" fill="none" stroke="#6F6A66" stroke-width="2"/>
+      <circle cx="370" cy="200" r="165" fill="#821F23" fill-opacity=".09" stroke="#821F23" stroke-width="3"/>
+      <text x="62" y="192" font-size="21" fill="#6F6A66" font-family="Arial">Colaborativa</text>
+      <text x="62" y="218" font-size="15" fill="#6F6A66" font-family="Arial">usuários parecidos</text>
+      <text x="280" y="206" font-size="19" fill="#1F1F1F" font-family="Arial" text-anchor="middle">Híbrida</text>
+      <text x="500" y="192" font-size="21" fill="#821F23" font-family="Arial" font-weight="700" text-anchor="end">Conteúdo</text>
+      <text x="500" y="218" font-size="15" fill="#821F23" font-family="Arial" text-anchor="end">características do item</text>
+    </svg>
+    <p style="position:absolute;left:64px;top:566px;width:560px;font-size:19px;font-weight:700;color:var(--vinho);line-height:1.35">Nosso sistema: filtro por categorias, perto da recomendação por conteúdo</p>
+    <div class="autores" style="position:absolute;left:720px;top:168px;width:500px">
+      <div><b>Burke, 2002</b><span>três tipos de recomendação</span></div>
+      <div><b>Ministério do Turismo, 2010</b><span>definição de turismo rural</span></div>
+      <div><b>Ricci et al., 2015</b><span>recomendação e filtragem por tags</span></div>
+      <div><b>Nielsen Norman Group, 2020</b><span>filtros visíveis decidem mais rápido</span></div>
+    </div>
+  </section>
+
+  <!-- 5. METODOLOGIA -->
+  <section class="slide" data-titulo="Metodologia">
+    <h2>Quatro etapas, do formulário ao teste</h2>
+    <div class="estrada"></div>
+    <div class="marco" style="left:70px">1</div><div class="marco" style="left:356px">2</div><div class="marco" style="left:642px">3</div><div class="marco" style="left:928px">4</div>
+    <div class="etapa" style="left:64px"><b>Requisitos</b><span>formulário e visita aos restaurantes</span></div>
+    <div class="etapa" style="left:350px"><b>Modelagem</b><span>casos de uso, ER e Figma</span></div>
+    <div class="etapa" style="left:636px"><b>Desenvolvimento</b><span>HTML, CSS, JS, PHP e MySQL</span></div>
+    <div class="etapa" style="left:922px"><b>Testes</b><span>funcionais e SUS</span></div>
+    <div class="numeros">
+      <div><span class="num">47</span><span>respostas no formulário</span></div>
+      <div><span class="num">32</span><span>restaurantes visitados ou contatados</span></div>
+      <div><span class="num">8</span><span>voluntários no teste de usabilidade</span></div>
+    </div>
+  </section>
+
+  <!-- 6. SISTEMA -->
+  <section class="slide" data-titulo="Como o sistema funciona">
+    <h2>Um clique, uma consulta, a lista reordenada</h2>
+    <div class="fluxo">
+      <div class="passo"><b>Clique</b><span>no filtro</span></div>
+      <div class="passo"><b>JavaScript</b><span>AJAX</span></div>
+      <div class="passo"><b>PHP</b><span>monta a consulta</span></div>
+      <div class="passo"><b>MySQL</b><span>conta e ordena</span></div>
+      <div class="passo fim"><b>Lista</b><span>sem recarregar</span></div>
+    </div>
+    <div class="tabelas">
+      <div class="tabela">restaurantes</div><div class="liga"></div>
+      <div class="tabela meio">restaurante_categoria</div><div class="liga"></div>
+      <div class="tabela">categorias</div>
+    </div>
+    <p class="nota-nn">Relação muitos-para-muitos: um restaurante tem várias categorias</p>
+    <div class="stack">
+      <span><b>Front:</b> HTML, CSS, JavaScript</span>
+      <span><b>Back:</b> PHP e MySQL</span>
+      <span><b>APIs:</b> Google Maps e clima</span>
+    </div>
+  </section>
+
+  <!-- 7. DEMO -->
+  <section class="slide" data-titulo="Demonstração" id="slide-demo">
+    <div class="demo">
+      <div class="celular" aria-label="Celular com o app Sabores de São Roque">
+        <div class="tela"><iframe id="app" title="App Sabores de São Roque" data-src="../index.html"></iframe></div>
+      </div>
+      <div class="demo-lado">
+        <h2>Na prática: sorvete e comida italiana</h2>
+        <ol class="passos-demo">
+          <li>Toque em <span class="chip">sorvete</span></li>
+          <li>Depois em <span class="chip">comida italiana</span></li>
+          <li>A lista se reorganiza na hora</li>
+        </ol>
+        <div class="resultado">
+          <div><span class="num">6</span><span>restaurantes retornados</span></div>
+          <div><span class="num">1</span><span>com as duas categorias, no topo</span></div>
+        </div>
+        <div class="acoes-demo">
+          <button id="recarregar">Recarregar o app</button>
+          <a href="../index.html" target="_blank" rel="noopener">Abrir em outra aba</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. RESULTADOS -->
+  <section class="slide" data-titulo="Resultados">
+    <h2>Os usuários aprovaram: 78,5 no SUS</h2>
+    <p class="peq" style="position:absolute;left:64px;top:178px">Escala SUS, de 0 a 100 (Bangor et al., 2009)</p>
+    <div class="regua">
+      <div class="barra"></div>
+      <div class="marca" style="left:0"></div><span class="rot" style="left:0;transform:none">0</span>
+      <div class="marca" style="left:68%"></div><span class="rot" style="left:68%">68, média de mercado</span>
+      <div class="marca" style="left:100%"></div><span class="rot" style="left:100%;transform:translateX(-100%)">100</span>
+      <div class="ponto"></div><div class="nota">78,5: Bom</div>
+    </div>
+    <div class="dados-sus">
+      <div><b>32 restaurantes</b><span>e 14 categorias cadastrados</span></div>
+      <div><b>Menos de 2 minutos</b><span>para achar o restaurante desejado</span></div>
+      <p class="citacao">“O sistema já mostra os melhores primeiro.”<small>Participante do teste</small></p>
+    </div>
+  </section>
+
+  <!-- 9. LIMITAÇÕES -->
+  <section class="slide" data-titulo="Limitações e próximos passos">
+    <h2>O que falta e para onde vamos</h2>
+    <div class="lim">
+      <div><h3>Hoje</h3><ul><li>Só 32 restaurantes</li><li>Dados não se atualizam sozinhos</li><li>Algoritmo simples, sem histórico</li></ul></div>
+      <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="#821F23" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="placa-grande"><h3>Próximos passos</h3><ul><li>Avaliações dos usuários</li><li>Painel para os restaurantes</li><li>Recomendação híbrida</li><li>Vinícolas, pousadas e roteiros</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 10. ENCERRAMENTO -->
+  <section class="slide" data-titulo="Conclusão">
+    <div class="moldura"></div>
+    <div class="capa-logos">
+      <img class="semana" src="img/semana.png" alt="XIV Semana de Tecnologia, Fatec São Roque">
+      <img class="fatec" src="img/fatec-cps.png" alt="Fatec São Roque e Centro Paula Souza">
+    </div>
+    <div class="capa-texto" style="top:300px">
+      <h1>Obrigado. Perguntas?</h1>
+      <p class="sub">Objetivo alcançado, solução simples e replicável em outras cidades</p>
+    </div>
+    <div class="capa-autores"><b style="color:var(--vinho)">Próximo passo: parceria com a Prefeitura e o comércio local</b><span>sabores-de-sao-roque.vercel.app</span></div>
+  </section>
+
+  <!-- rodapé (aparece nos slides internos) -->
+  <div class="rodape" id="rodape">
+    <img src="img/semana.png" alt=""><img src="img/fatec-cps.png" alt=""><span class="pag" id="pag"></span>
+  </div>
+</div>
+
+<div id="notas" aria-live="polite"></div>
+<div id="controles">
+  <button id="ant" aria-label="Slide anterior">←</button>
+  <button id="prox" aria-label="Próximo slide">→</button>
+  <button id="bt-notas">Notas (N)</button>
+  <button id="bt-apresentador">Apresentador (P)</button>
+  <button id="bt-tela">Tela cheia (F)</button>
+</div>
+<div id="ajuda">← → passar · F tela cheia · N notas · P modo apresentador</div>
+
+<script>
+{
+const NOTAS = [
+  {quem:"Davi", tempo:"0:00–0:45", texto:"Bom dia a todos. Eu sou o Davi Gama, este é o Giovanni Bertocco, e vamos apresentar nosso trabalho: uma plataforma web de suporte ao turismo rural, com um sistema de recomendação de restaurantes aqui em São Roque.\nA ideia nasceu de uma pergunta simples: quem visita a cidade pela primeira vez consegue descobrir fácil onde comer? A gente descobriu que não.\nPassa a vez: “O Giovanni vai explicar por que isso é um problema.”"},
+  {quem:"Giovanni", tempo:"0:45–2:00", texto:"São Roque é conhecida como a Capital do Vinho do Estado de São Paulo e fica a uns 60 quilômetros da capital. Tem vinícolas, restaurantes e festivais como a Festa do Vinho, que atraem milhares de visitantes.\nO problema é que a informação está espalhada: redes sociais, sites que não conversam entre si e guias impressos desatualizados. O turista não acha num lugar só o horário, a localização e o tipo de comida.\nPara confirmar isso, aplicamos um formulário online com turistas e visitantes. Foram 47 respostas, e 89% disseram ter dificuldade de encontrar informação organizada sobre restaurantes."},
+  {quem:"Giovanni", tempo:"2:00–2:45", texto:"Então a nossa pergunta de pesquisa foi: como um sistema web com filtragem por categorias pode ajudar a organizar e personalizar a experiência gastronômica numa cidade de turismo rural como São Roque?\nA hipótese é que uma plataforma integrada, com filtros intuitivos, reduz a barreira de acesso à informação e aumenta a satisfação do visitante. E o objetivo foi conceber, modelar e implementar essa plataforma.\nPassa a vez: “Para embasar isso, o Davi vai mostrar o que a literatura diz.”"},
+  {quem:"Davi", tempo:"2:45–4:00", texto:"Usamos o conceito de turismo rural do Ministério do Turismo, de 2010: atividades no meio rural ligadas à produção local, valorizando o patrimônio da comunidade.\nSobre recomendação, nos baseamos em Ricci e outros, de 2015, e em Burke, de 2002, que classifica três abordagens: a colaborativa, que usa a semelhança entre usuários; a baseada em conteúdo, que usa as características dos itens; e a híbrida, que junta as duas.\nO nosso sistema usa filtragem por categorias, que fica mais perto da baseada em conteúdo: o usuário escolhe direto o que quer, sem precisar de histórico. E o Nielsen Norman Group mostra que filtros visíveis reduzem o tempo de decisão do usuário, que é exatamente o que buscamos.\nPassa a vez: “Agora o Giovanni explica como a gente construiu isso.”"},
+  {quem:"Giovanni", tempo:"4:00–5:15", texto:"É uma pesquisa aplicada, dividida em quatro etapas.\nPrimeiro, os requisitos: além do formulário, fizemos um mapeamento de campo. Visitamos ou contatamos 32 restaurantes da cidade e levantamos horário, tipo de culinária, faixa de preço e localização. Essa foi a parte mais trabalhosa do projeto.\nSegundo, a modelagem: diagramas de caso de uso, diagrama entidade-relacionamento e protótipo das telas no Figma.\nTerceiro, o desenvolvimento. E quarto, os testes: funcionais, para ver se os filtros retornavam o esperado, e de usabilidade, com 8 voluntários usando a escala SUS.\nPassa a vez: “O Davi vai mostrar como o sistema funciona por dentro.”"},
+  {quem:"Davi", tempo:"5:15–7:00", texto:"No front-end usamos HTML5, CSS3 e JavaScript, com layout responsivo em Flexbox e Media Queries, porque o turista usa principalmente o celular. No back-end, PHP com MySQL. Escolhemos essa stack porque a equipe já dominava, a hospedagem é barata e fica fácil replicar em outras cidades.\nO coração é o banco de dados. Temos a tabela de restaurantes, a de categorias e uma tabela de relacionamento entre as duas, porque a relação é muitos-para-muitos: um restaurante tem várias categorias e cada categoria aparece em vários restaurantes.\nQuando o usuário clica num filtro, o JavaScript manda uma requisição AJAX para o PHP. O PHP faz uma consulta que conta quantas das categorias escolhidas cada restaurante possui e ordena do maior para o menor. O resultado volta e a lista atualiza na hora, sem recarregar a página.\nTambém integramos o Google Maps, para mostrar os restaurantes no mapa, e a OpenWeatherMap, para mostrar o clima."},
+  {quem:"Davi", tempo:"7:00–8:00", texto:"Deixa eu mostrar na prática. [Toque em “sorvete” no celular] … agora em “comida italiana”. Repare que a lista se reorganizou sem recarregar.\nPrimeiro aparece a Vila Don Patto, a única que tem as duas categorias; depois vêm os que têm só uma, como a Port'Alba e a Cantina Tia Lina. São 6 restaurantes no total, exatamente a ordem que o algoritmo deveria dar.\nSe o app travar: botão “Recarregar o app”, ou siga pela fala usando os números da tela.\nPassa a vez: “E o que os usuários acharam? O Giovanni mostra os resultados.”"},
+  {quem:"Giovanni", tempo:"8:00–9:00", texto:"A plataforma está funcional, com 32 restaurantes e 14 categorias. A ordenação funcionou em todas as combinações que testamos.\nNo teste de usabilidade, a nota SUS foi 78,5. A média de referência é 68, e pela classificação de Bangor e outros, de 2009, isso é considerado “Bom”. Os participantes encontraram o restaurante que queriam em menos de 2 minutos, em média, sem nenhuma instrução.\nO que mais elogiaram foram os filtros. Um participante disse que “o sistema já mostra os melhores primeiro”. Isso confirma a nossa hipótese."},
+  {quem:"Giovanni", tempo:"9:00–9:45", texto:"O trabalho tem limitações. Os 32 restaurantes ainda não cobrem toda a cidade; os dados não se atualizam sozinhos; e o algoritmo é simples, porque não considera histórico nem avaliações.\nComo trabalhos futuros, propomos avaliações dos usuários, um painel para os próprios restaurantes atualizarem os dados, um modelo híbrido de recomendação e a inclusão de vinícolas, pousadas e roteiros.\nPassa a vez: “O Davi fecha com as conclusões.”"},
+  {quem:"Davi", tempo:"9:45–10:30", texto:"Para concluir: o objetivo foi alcançado. A plataforma funciona, teve boa usabilidade e mostrou que dá para criar um sistema de recomendação simples e útil com tecnologias acessíveis, sem infraestrutura cara.\nPor isso a solução pode ser replicada em outras cidades com perfil parecido e, com apoio da Prefeitura e do comércio local, poderia virar uma ferramenta oficial de turismo de São Roque.\nObrigado pela atenção. Estamos à disposição para perguntas."}
+];
+
+const palco = document.getElementById('palco');
+const slides = [...document.querySelectorAll('.slide')];
+const rodape = document.getElementById('rodape');
+const pag = document.getElementById('pag');
+const notas = document.getElementById('notas');
+const app = document.getElementById('app');
+let atual = 0;
+let canal = null;
+try { canal = new BroadcastChannel('apresentacao-tcc'); } catch (e) {}
+
+function escalar() {
+  const s = Math.min(innerWidth / 1280, innerHeight / 720);
+  palco.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+
+function ir(n) {
+  atual = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, i) => s.classList.toggle('ativo', i === atual));
+  const interno = atual !== 0 && atual !== slides.length - 1;
+  rodape.style.display = interno ? 'flex' : 'none';
+  pag.textContent = atual + 1;
+  // carrega o app só ao chegar perto da demo, para a capa abrir rápido
+  if (atual >= 5 && !app.src) app.src = app.dataset.src;
+  const nota = NOTAS[atual];
+  notas.innerHTML = '';
+  const cab = document.createElement('b');
+  cab.textContent = `${atual + 1}. ${slides[atual].dataset.titulo} · ${nota.quem} · ${nota.tempo}`;
+  notas.appendChild(cab);
+  nota.texto.split('\n').forEach(t => { const p = document.createElement('p'); p.textContent = t; notas.appendChild(p); });
+  if (location.hash !== '#' + (atual + 1)) history.replaceState(null, '', '#' + (atual + 1));
+  if (canal) canal.postMessage({ atual, total: slides.length, titulo: slides[atual].dataset.titulo, proximo: slides[atual + 1]?.dataset.titulo || '', nota });
+}
+
+function teclas(e) {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); ir(atual + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); ir(atual - 1); }
+  else if (e.key === 'Home') ir(0);
+  else if (e.key === 'End') ir(slides.length - 1);
+  else if (e.key === 'f' || e.key === 'F') telaCheia();
+  else if (e.key === 'n' || e.key === 'N') alternarNotas();
+  else if (e.key === 'p' || e.key === 'P') abrirApresentador();
+}
+
+function telaCheia() {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  } catch (e) {}
+}
+function alternarNotas() { notas.style.display = notas.style.display === 'block' ? 'none' : 'block'; }
+
+/* Modo apresentador: janela separada com notas, próximo slide e cronômetro */
+function abrirApresentador() {
+  const w = window.open('', 'apresentador-tcc', 'width=760,height=560');
+  if (!w) return;
+  w.document.open();
+  w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Modo apresentador</title>
+<style>body{font-family:Arial,sans-serif;margin:0;padding:22px;background:#161616;color:#eee}
+#topo{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #333;padding-bottom:12px}
+#slide{font-size:22px;font-weight:700;color:#f0c3c5}#relogio{font-size:34px;font-variant-numeric:tabular-nums}
+#quem{font-size:15px;color:#aaa;margin-top:6px}#texto p{font-size:19px;line-height:1.55;margin:12px 0}
+#prox{margin-top:16px;font-size:15px;color:#999}button{font:600 15px Arial;padding:8px 14px;margin-right:6px;border:0;border-radius:6px;cursor:pointer}</style></head>
+<body><div id="topo"><div><div id="slide"></div><div id="quem"></div></div><div id="relogio">00:00</div></div>
+<div id="texto"></div><div id="prox"></div>
+<p><button id="a">← Anterior</button><button id="b">Próximo →</button><button id="z">Zerar cronômetro</button></p>
+<script>
+const c=new BroadcastChannel('apresentacao-tcc');let t0=Date.now();
+const fm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+setInterval(()=>{document.getElementById('relogio').textContent=fm(Math.floor((Date.now()-t0)/1000))},500);
+c.onmessage=e=>{const d=e.data;if(d.cmd)return;
+document.getElementById('slide').textContent=(d.atual+1)+'/'+d.total+' · '+d.titulo;
+document.getElementById('quem').textContent=d.nota.quem+' · '+d.nota.tempo;
+const tx=document.getElementById('texto');tx.innerHTML='';d.nota.texto.split('\\n').forEach(l=>{const p=document.createElement('p');p.textContent=l;tx.appendChild(p)});
+document.getElementById('prox').textContent=d.proximo?'Próximo: '+d.proximo:'Último slide';};
+document.getElementById('a').onclick=()=>c.postMessage({cmd:'ant'});
+document.getElementById('b').onclick=()=>c.postMessage({cmd:'prox'});
+document.getElementById('z').onclick=()=>{t0=Date.now()};
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))c.postMessage({cmd:'prox'});if(['ArrowLeft','PageUp'].includes(e.key))c.postMessage({cmd:'ant'});});
+c.postMessage({cmd:'ola'});
+<\/script></body></html>`);
+  w.document.close();
+}
+
+if (canal) canal.onmessage = e => {
+  if (e.data.cmd === 'prox') ir(atual + 1);
+  else if (e.data.cmd === 'ant') ir(atual - 1);
+  else if (e.data.cmd === 'ola') ir(atual);
+};
+
+document.addEventListener('keydown', teclas);
+document.getElementById('ant').addEventListener('click', () => ir(atual - 1));
+document.getElementById('prox').addEventListener('click', () => ir(atual + 1));
+document.getElementById('bt-notas').addEventListener('click', alternarNotas);
+document.getElementById('bt-apresentador').addEventListener('click', abrirApresentador);
+document.getElementById('bt-tela').addEventListener('click', telaCheia);
+document.getElementById('recarregar').addEventListener('click', () => { app.src = app.dataset.src + '?t=' + Date.now(); });
+
+// Teclas também funcionam depois de clicar dentro do celular (mesma origem)
+app.addEventListener('load', () => {
+  try {
+    app.contentWindow.document.addEventListener('keydown', e => {
+      if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp'].includes(e.key)) teclas(e);
+    });
+  } catch (e) { /* aberto como arquivo: clique fora do celular para voltar às setas */ }
+});
+
+let timerMouse = null;
+function mostrarControles() {
+  document.body.classList.add('mouse');
+  clearTimeout(timerMouse);
+  timerMouse = setTimeout(() => document.body.classList.remove('mouse'), 2500);
+}
+addEventListener('mousemove', mostrarControles);
+addEventListener('resize', escalar);
+addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n && n - 1 !== atual) ir(n - 1); });
+escalar();
+ir((parseInt(location.hash.slice(1), 10) || 1) - 1);
+}
+</script>
+</body>
+</html>
