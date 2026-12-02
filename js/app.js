@@ -38,7 +38,14 @@ async function getJson(caminho) {
 function entrarModoOffline() {
   if (modoOffline) return;
   modoOffline = true;
-  document.getElementById('aviso-offline').style.display = 'block';
+  const aviso = document.getElementById('aviso-offline');
+  // Fora do ambiente local (ex.: hospedagem estática), o aviso explica a demonstração.
+  // Em localhost, 127.0.0.1 ou arquivo aberto direto, mantém o texto do index.html.
+  const local = ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+  if (!local) {
+    aviso.textContent = 'Versão de demonstração com dados locais. A versão completa, com PHP e MySQL, roda localmente pelo XAMPP.';
+  }
+  aviso.style.display = 'block';
 }
 
 /* ---------- categorias ---------- */
